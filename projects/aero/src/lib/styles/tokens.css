@@ -1,0 +1,37 @@
+/* Default (light) theme */
+:root {
+  /* Colors */
+  --aero-color-primary      : #0070f3;
+  --aero-color-primary-hover: #005bb5;
+  --aero-color-surface      : #ffffff;
+  --aero-color-surface-alt  : #f5f5f5;
+  --aero-color-on-surface   : #111111;
+  --aero-color-border       : #e0e0e0;
+  --aero-color-error        : #d32f2f;
+
+  /* Typography */
+  --aero-font-family : system-ui, sans-serif;
+  --aero-font-size-sm: 0.875rem;
+  --aero-font-size-md: 1rem;
+  --aero-font-size-lg: 1.25rem;
+
+  /* Spacing */
+  --aero-space-xs: 4px;
+  --aero-space-sm: 8px;
+  --aero-space-md: 16px;
+  --aero-space-lg: 24px;
+
+  /* Radius */
+  --aero-radius-sm: 4px;
+  --aero-radius-md: 8px;
+  --aero-radius-lg: 16px;
+}
+
+/* Dark theme override */
+[data-theme="dark"] {
+  --aero-color-primary    : #58a6ff;
+  --aero-color-surface    : #1a1a1a;
+  --aero-color-surface-alt: #2a2a2a;
+  --aero-color-on-surface : #f0f0f0;
+  --aero-color-border     : #333333;
+}

@@ -6,5 +6,122 @@
   },
   "newProjectRoot": "projects",
   "projects": {
+    "aero": {
+      "projectType": "library",
+      "root": "projects/aero",
+      "sourceRoot": "projects/aero/src",
+      "prefix": "aero",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/aero/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/aero/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/aero/tsconfig.spec.json"
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
+          "options": {
+            "configDir": "projects/aero/.storybook",
+            "browserTarget": "aero:build",
+            "styles": [
+              "projects/aero/src/lib/styles/tokens.css",
+              "projects/aero/src/lib/button/button.css"
+            ],
+            "compodoc": true,
+            "compodocArgs": [
+              "-e",
+              "json",
+              "-d",
+              "projects/aero"
+            ],
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "configDir": "projects/aero/.storybook",
+            "browserTarget": "aero:build",
+            "styles": [
+              "projects/aero/src/lib/styles/tokens.css",
+              "projects/aero/src/lib/button/button.css"
+            ],
+            "compodoc": true,
+            "compodocArgs": [
+              "-e",
+              "json",
+              "-d",
+              "projects/aero"
+            ],
+            "outputDir": "dist/storybook/aero"
+          }
+        }
+      }
+    },
+    "aero-demo": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/aero-demo",
+      "sourceRoot": "projects/aero-demo/src",
+      "prefix": "demo",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/aero-demo/src/main.ts",
+            "tsConfig": "projects/aero-demo/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/aero-demo/public"
+              }
+            ],
+            "styles": [
+              "projects/aero/src/lib/styles/tokens.css",
+              "projects/aero/src/lib/button/button.css",
+              "projects/aero-demo/src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "aero-demo:build:production"
+            },
+            "development": {
+              "buildTarget": "aero-demo:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    }
   }
 }
